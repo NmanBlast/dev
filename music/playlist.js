@@ -1,1 +1,1 @@
-window.musicFiles = ["Gymnopedie.mp3"];
+﻿window.musicFiles = ["Denzel Curry, Gizzle, Bren Joy - Dynasties \u0026 Dystopia _ Arcane League of Legends _ Riot Games Music [y_fB0IMbq54].mp3","Get Jinxed.mp3","Imagine Dragons x J.I.D - Enemy (from the series Arcane League of Legends) [D9G1VOjN_84].mp3","Post Malone, Swae Lee - Sunflower (Spider-Man_ Into the Spider-Verse) [ApXoWvfEYVU].mp3","SOY MÁS FUERTE QUE TÚ - SHADOW FREDDY COVER (Canción y letra) edd00chan w_ itsfandubtime _ #FNAFHS [UIDhXgnLkmE].mp3"];

@@ -1,6 +1,6 @@
 # dev.voidtime.es · Tienda de NmanBlast
 
-Descomprime el ZIP y abre index.html para revisar la tienda. Es una web estática en español e inglés. La demostración ilustra los niveles de VoidClaims 2.7.4 con sus valores iniciales. Las monedas del juego son independientes del precio de compra en USD.
+Descomprime el ZIP y abre index.html para revisar la tienda. Es una web estática en español e inglés. El servidor de referencia es Purpur 1.21.8 con Java 21 y WorldGuard. La demostración ilustra los niveles de VoidClaims 2.9.0-beta1 con sus valores iniciales. Folia no está soportado en 2.9.0-beta1. Comprueba otras versiones antes del cobro. Las monedas del juego son independientes del precio de compra en USD.
 
 ## Pedidos y cobro
 
@@ -15,7 +15,7 @@ Comprueba cada ingreso en tu propia cuenta de Wise y asócialo al pedido antes d
 1. Copia a music/ solo pistas que puedas distribuir públicamente. Puedes quitar Gymnopedie.mp3. Se recomienda MP3 para mayor compatibilidad.
 2. En Windows ejecuta Actualizar-playlist.cmd con doble clic. Ordena los archivos por nombre. Si quieres un orden concreto, usa prefijos 01, 02, etc.
 3. También puedes editar music/playlist.js a mano con los nombres exactos, por ejemplo `window.musicFiles = ["01 Tema.mp3", "02 Tema.mp3"];`. Una lista vacía se escribe `window.musicFiles = [];`.
-4. Publica tanto las pistas como playlist.js. El reproductor comienza en pausa. Los archivos que selecciona un visitante desde el reproductor solo se escuchan en su navegador durante esa sesión.
+4. Publica tanto las pistas como playlist.js. La música intenta comenzar al 22 % de volumen. Si el navegador bloquea el audio, se vuelve a intentar con el primer clic o pulsación fuera del panel. La pausa manual se respeta. Los archivos que selecciona un visitante desde el reproductor solo se escuchan en su navegador durante esa sesión.
 
 La muestra es Gymnopédie n.º 1 de Erik Satie, grabación de Teknopazzo convertida a MP3, CC0. https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg
 Las fuentes locales incluyen sus respectivas licencias OFL en assets/fonts/.

@@ -7,22 +7,24 @@ let url;
 try{const u=new URL(opts.wiseURL);if(priced && u.protocol==='https:'&&['wise.com','www.wise.com'].includes(u.host)&&!u.username&&!u.password&&u.pathname.length>1) url=u.href}catch{}
 if(url){$('#pay').href=url;$('#manual').hidden=true;$('#direct').hidden=false}
 const price=()=>priced?'$'+opts.priceUSD.toFixed(2)+' USD':'';
-const sizes=[16,32,48,64,96],cost=[0,7500,20000,50000,125000];
+const tiers=[[19, 0, 100, "Carbón", "Coal"], [27, 1000, 95, "Carbón", "Coal"], [35, 2500, 90, "Hierro en bruto", "Raw iron"], [43, 5000, 85, "Hierro en bruto", "Raw iron"], [51, 9500, 80, "Hierro", "Iron"], [59, 18000, 75, "Hierro", "Iron"], [67, 32000, 70, "Oro en bruto", "Raw gold"], [75, 55000, 65, "Oro", "Gold"], [87, 90000, 60, "Esmeralda", "Emerald"], [99, 150000, 55, "Netherita", "Netherite"]];
 let chosen=2;
 function demo(i){
  chosen=i;
  $('.levels').querySelectorAll('button').forEach((el,k)=>{el.setAttribute('aria-pressed',String(i===k));el.setAttribute('aria-label',txt('Nivel ','Level ')+(k+1))});
- const size=sizes[i],format=n=>n.toLocaleString(txt('es-ES','en-GB'),{useGrouping:true});
- $('#grid span').style.width=(size/96*100)+'%';
+ const [size,cost,chance,es,en]=tiers[i],format=n=>n.toLocaleString(txt('es-ES','en-GB'),{useGrouping:true});
+
  $('#level').textContent=txt('NIVEL ','LEVEL ')+(i+1);
- $('#size').textContent=size+' × '+size;
- $('#area').textContent=format(size*size)+txt(' bloques²',' blocks²');
- $('#coins').textContent=i?format(cost[i])+txt(' monedas',' coins'):txt('Nivel inicial','Initial level');
+ $('#grid span').style.width=(size/tiers[tiers.length-1][0]*100)+'%';
+ $('#size').textContent=[size,size,size].join(' × ');
+ $('#area').textContent=format(size**3)+txt(' bloques',' blocks');
+ $('#chance').textContent=txt(es,en)+' · '+chance+txt('% de éxito','% success');
+ $('#coins').textContent=i?format(cost)+txt(' monedas',' coins'):txt('Nivel inicial','Initial level');
 }
-sizes.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>demo(i);$('.levels').append(b)});
+tiers.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>demo(i);$('.levels').append(b)});
 function order(){
  const v=$('#software').value.trim(),p=priced?' ('+price()+')':'';
- $('#request').value=txt('Hola NmanBlast, quiero comprar VoidClaims 2.7.4','Hi NmanBlast, I’d like to buy VoidClaims 2.7.4')+p+'. '+(v?txt('Uso ','I use ')+v+'. ':'')+txt('¿Me confirmas compatibilidad, precio, licencia y cómo pagar por Wise?','Could you confirm compatibility, price, license and how to pay via Wise?');
+ $('#request').value=txt('Hola NmanBlast, quiero comprar VoidClaims 2.9.0-beta1','Hi NmanBlast, I’d like to buy VoidClaims 2.9.0-beta1')+p+'. '+(v?txt('Uso ','I use ')+v+'. ':'')+txt('¿Me confirmas compatibilidad, precio, licencia y cómo pagar por Wise?','Could you confirm compatibility, price, license and how to pay via Wise?');
  $('#notice').textContent='';
 }
 function refresh(){
@@ -57,7 +59,25 @@ function list(){
  $('#tracks').replaceChildren();
  tracks.forEach(({label},i)=>{const b=document.createElement('button');b.textContent='▷  '+label.replace(/\.[^.]*$/,'').replaceAll('_',' ');b.onclick=()=>play(i);$('#tracks').append(b)});
 }
-audio.volume=.22;list();if(tracks.length)audio.src=tracks[0].path;
+audio.volume=.22;list();if(tracks.length){
+ audio.src=tracks[0].path;
+ function clearRetry(){
+   document.removeEventListener('click',retry,true);
+   document.removeEventListener('keydown',retry,true);
+ }
+ function retry(e){
+   if(!e.isTrusted||e.target.closest('#panel')||e.ctrlKey||e.altKey||e.metaKey)return;
+   clearRetry();
+   audio.play().catch(()=>{});
+ }
+ audio.addEventListener('play',clearRetry,{once:true});
+ audio.play().catch(err=>{
+   if(err.name==='NotAllowedError'&&audio.paused){
+     document.addEventListener('click',retry,true);
+     document.addEventListener('keydown',retry,true);
+   }
+ });
+}
 audio.onended=()=>{if(tracks.length)play((index+1)%tracks.length)};
 audio.onplaying=()=>$('.player').classList.add('playing');
 audio.onpause=()=>$('.player').classList.remove('playing');

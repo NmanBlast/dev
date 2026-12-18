@@ -85,3 +85,47 @@ body{overflow-x:hidden}button{background:none;border:none}button,a{touch-action:
 @media(max-width:850px){#deaths,#pack{grid-template-columns:1fr;gap:26px}#deaths{padding:50px 0}.catalog{gap:6px}.catalog a{padding:8px;font-size:13px}.catalog b{font-size:12px}}
 @media(max-width:650px){.catalog a{width:100%;justify-content:space-between;padding:7px 12px}.offers h2{font-size:clamp(23px,7vw,34px)}#sim,#pack{padding:16px}.chatbox{padding:8px}#chat{height:205px}#chat div{font-size:13px}.inputs label{flex-basis:125px}.numbers span{font-size:12px}.numbers{gap:6%}.offers .primary{font-size:14px;padding:10px 12px}.packBuy>div{font-size:12px}}
 #killerField[hidden]{display:none}#sim label{display:block;margin:0}#sim select{appearance:auto}#sim input,#sim select{height:46px}
+.shop{padding-block:36px 12px}
+.shopHead,.sheetHead,.row,.amount{display:flex;align-items:center;gap:12px}
+.shopHead,.sheetHead{justify-content:space-between}
+.shopHead{margin:0 0 20px;flex-wrap:wrap}
+.shopHead h1{font:700 clamp(25px,3vw,34px)/1.12 var(--display);letter-spacing:-.05em;margin:0}
+.shopHead p{color:#c6bbd8;font-size:13px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.offer{display:flex;flex-direction:column;background:#191624;border:1px solid #ffffff1c;border-radius:18px;overflow:hidden}
+.offer.pack{border-color:#b291fc99;background:linear-gradient(140deg,#2c2046,#191624)}
+.banner{height:113px;position:relative;background:radial-gradient(ellipse,#4f3377,#130e23);overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.deaths .banner img{object-fit:contain;transform:scale(1.43)}
+.banner:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#1711248a,transparent 58%)}
+.banner span{position:absolute;left:13px;top:12px;z-index:1;border-radius:7px;padding:4px 9px;background:#110d1fda;color:#eee8fa;font-size:12px;font-weight:600}
+#saving{color:#12241d;background:#abefcf}
+.offer .body{display:flex;flex:1;flex-direction:column;padding:18px 20px 20px}
+.offer h2{font:700 clamp(19px,2.1vw,25px)/1.16 var(--display);letter-spacing:-.05em;margin:0}
+.amount{margin-top:5px;color:#c6abff;font:700 19px var(--display)}
+.amount del{font:400 13px var(--body);color:#c0b4d2}
+.offer ul{list-style:none;padding:0;margin:13px 0 18px;font:400 14px/1.55 var(--body);color:#ded9e9}
+.offer li{display:flex;gap:9px;padding:2px 0}
+.offer li:before{content:'✓';color:var(--mint);font-weight:bold}
+.offer .row{margin-top:auto;gap:8px}
+.offer .button{flex:1;min-height:42px;font-size:14px;padding:8px 4px;white-space:nowrap}
+#trabajos.section{padding-top:62px}
+body:has(dialog[open]){overflow:hidden}
+dialog.sheetDialog{padding:0;width:min(1070px,95vw);max-width:95vw;background:#13101f;max-height:90dvh;overflow:hidden;margin:auto}
+.sheetDialog[open]{display:flex;flex-direction:column}
+.sheetHead{padding:10px 24px;border-bottom:1px solid var(--line);background:#201933}
+.sheetHead b{font:700 19px var(--display)}
+.sheetHead button{font-size:27px;color:white;background:none;line-height:1;width:36px;height:36px;border:none}
+.scrollBody{overflow:auto;overscroll-behavior:contain;padding:22px}
+.sheetDialog #deaths{padding:0}
+.sheetDialog .demo{padding:22px}
+.sheetDialog .perks{margin:25px 0}
+.sheetDialog .guide{padding:20px 0}
+.sheetDialog .rulegrid li{padding:10px 0}
+.sheetDialog .offers h2{font-size:clamp(23px,3vw,38px)}
+#view-pack{width:550px}.bundleInfo h2{font:700 24px var(--display);letter-spacing:-.04em;margin:0 0 10px}
+.bundleInfo .row{margin:20px 0;flex-wrap:wrap}.bundleInfo button{padding:9px 14px;min-height:42px;gap:5px}
+@media(max-width:1020px){.cards{gap:10px}.offer .body{padding:14px}.offer li{font-size:13px}.offer .button{font-size:12px}.offer h2{font-size:19px}}
+@media(max-width:850px){.cards{grid-template-columns:1fr}.offer{display:grid;grid-template-columns:23% 1fr}.banner{height:100%}.banner span{left:6px;top:6px;font-size:10px;padding:4px}.offer .body{position:relative}.offer ul{margin:6px 0 9px}.offer li{padding:0}.offer .row{max-width:360px}.amount{position:absolute;right:14px;top:9px;font-size:16px}.offer .button{min-height:36px;font-size:13px}.shop{padding-block:18px 0}.shopHead{margin-bottom:14px;gap:5px}.scrollBody{padding:14px}.sheetDialog .demo{padding:16px}.sheetHead{padding:7px 12px}.sheetDialog #deaths{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px}.deaths .banner img{object-fit:cover;transform:none}}
+@media(max-width:610px){.offer{display:block;position:relative}.offer .body{position:static;padding:13px}.banner{position:absolute;right:12px;top:12px;width:62px;height:48px;border-radius:9px}.banner span{display:none}.amount{position:static;font-size:16px;margin-top:3px;gap:8px}.offer .row{max-width:none}.offer h2{font-size:clamp(17px,5vw,21px)}.offer li{font-size:12px;line-height:1.45}.shopHead p{font-size:12px}.offer.pack .banner{width:auto;height:auto;top:14px;background:none}.pack .banner img{display:none}.pack #saving{position:static;display:block;padding:4px 6px}.shopHead h1{font-size:23px}.sheetDialog #size{font-size:16px}.offer .button{font-size:13px}.sheetDialog .plot{gap:5px}}
+@media(max-width:360px){.banner{width:44px;height:42px}.shopHead p{font-size:11px}.sheetDialog .levels button{width:auto}.sheetDialog #sim{padding:10px}.sheetDialog .numbers{gap:4%}}

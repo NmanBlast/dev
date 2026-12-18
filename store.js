@@ -66,7 +66,6 @@ function order(){
 }
 function refresh(){
  document.querySelectorAll('[data-alt]').forEach(el=>{el.dataset.es??=el.textContent;el.textContent=txt(el.dataset.es,el.dataset.alt)});
- $('#buyText').textContent=txt('Comprar · ','Buy · ')+price('claims');
  document.querySelectorAll('[data-price]').forEach(el=>el.textContent=price(el.dataset.price));
  $('#separate').textContent=money(separate);
  $('#saving').textContent=txt('Ahorras ','Save ')+money(separate-opts.pack.priceUSD);
@@ -74,6 +73,19 @@ function refresh(){
  demo(chosen);order();
 }
 document.querySelectorAll('[data-lang]').forEach(el=>el.addEventListener('click',refresh));refresh();
+document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{
+ const el=$('#view-'+btn.dataset.view);
+ btn.closest('dialog')?.close();
+ el.showModal();
+ el.querySelector('.scrollBody').scrollTop=0;
+});
+document.querySelectorAll('.sheetDialog').forEach(el=>{
+ el.querySelector('.sheetHead button').onclick=()=>el.close();
+ el.addEventListener('click',e=>{if(e.target===el)el.close()});
+});
+document.querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>{
+ selected=btn.dataset.buy;product();order();$('#order').showModal()
+});
 for(const [id,key] of Object.entries({'#purchase':'claims','#buyAgain':'claims','#buyDeaths':'deaths','#buyPack':'pack'}))on(id,()=>{selected=key;product();order();$('#order').showModal()});
 on('.exit',()=>$('#order').close());$('#software').oninput=order;
 on('#copyOrder',async()=>{
@@ -122,5 +134,4 @@ audio.onended=()=>{if(tracks.length)play((index+1)%tracks.length)};
 audio.onplaying=()=>$('.player').classList.add('playing');
 audio.onpause=()=>$('.player').classList.remove('playing');
 $('#files').onchange=e=>{const start=tracks.length;for(const f of e.target.files)tracks.push({label:f.name,path:URL.createObjectURL(f)});list();if(tracks.length>start)play(start)};
-for(let i=0;i<55;i++){let b=document.createElement('i');b.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*6+'s';$('#dust').append(b)}
 })();

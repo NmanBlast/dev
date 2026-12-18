@@ -1,0 +1,35 @@
+#radio{position:fixed;z-index:20;right:20px;bottom:max(18px,env(safe-area-inset-bottom));width:min(338px,calc(100vw - 24px));border-radius:18px;border:1px solid #b598fa50;background:linear-gradient(125deg,#251d36fa,#13111ffb);box-shadow:0 12px 40px #04010c66;color:white;font:14px var(--body);overflow:hidden}
+#radio [hidden]{display:none!important}
+#radio button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#d4cbeb;border:none;background:none;width:29px;height:31px;padding:0;border-radius:8px;cursor:pointer}
+#radio button:hover{color:white;background:#ffffff13}
+#radio svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#rbase{padding:12px 14px}
+.rtop,#rbuttons,#rtime,.rheading{display:flex;align-items:center;gap:4px}
+#radio #rtoggle{flex:1;min-width:0;height:40px;justify-content:flex-start;gap:11px;text-align:left}
+.rcover{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#8454db,#392056)}
+.rcover .bars i{background:#fff}
+.rlabels{min-width:0}
+.rlabels>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rlabels b{font-size:14px;color:#fff}
+.rlabels small,#radio small{font-size:12px;color:#c5bbda}
+#rtime{font-size:11px;color:#c6bdd9;font-variant-numeric:tabular-nums;gap:9px;margin:4px 0}
+#radio input[type=range]{appearance:none;min-width:0;flex:1;height:22px;border:none;margin:0;padding:0;background:linear-gradient(to right,#c1a0ff var(--val,0%),#514464 var(--val,0%)) center/100% 4px no-repeat;cursor:pointer;accent-color:#c3a0ff}
+#radio input[type=range]::-webkit-slider-thumb{appearance:none;background:#d3bcff;border-radius:50%;width:10px;height:10px}
+#radio #rplay{background:#c9afff;color:#191028;border-radius:50%;width:34px;height:34px}
+#radio #rshuffle[aria-pressed=true],#radio #rqueue[aria-expanded=true]{color:#c6a0ff;background:#b581ff20}
+#radio #rmute{margin-left:9px}#rpercent{min-width:33px;text-align:right}
+#radioMore{padding:12px 15px 9px;border-bottom:1px solid #ffffff20;max-height:calc(95dvh - 150px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.rheading{justify-content:space-between;color:#c6a6ff;margin-bottom:7px}.rheading:nth-of-type(2){margin-top:16px}
+#rtitle,#rartist{overflow-wrap:anywhere;line-height:1.4;margin:3px 0}#rtitle{font-size:17px}
+#rlist{max-height:min(230px,30dvh);overflow:auto;scrollbar-width:thin}
+#radio #rlist button{display:block;width:100%;height:auto;text-align:left;padding:8px 10px;overflow-wrap:anywhere;font-size:13px}
+#radio #rlist button[aria-pressed=true]{background:#b289ff25;color:white}
+#rlist small{display:block;margin-top:3px}
+#radio .local{padding:6px;font-size:13px}
+#radio #rclose{font-size:25px}
+#radio.mini{width:auto}#radio.mini #rbase{display:flex;align-items:center;padding:6px;gap:5px}
+#radio.mini :is(#rtime,#rqueue,#rmin,.rlabels,#rbuttons>:not(#rplay)){display:none}
+#radio.mini #rtoggle{flex:auto}
+body{padding-bottom:160px}
+@media(max-width:700px){#radio{right:12px;bottom:max(10px,env(safe-area-inset-bottom))}#rbase{padding:9px 10px}#radio #rmute{margin-left:0}#radio #rbuttons{gap:2px}}
+@media(max-height:360px){#radioMore{max-height:45dvh}#radio{bottom:4px}}

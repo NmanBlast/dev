@@ -95,44 +95,8 @@ on('#copyOrder',async()=>{
  $('#notice').textContent=ok?txt('Copiado. Pégalo en Discord y envíalo a NmanBlast.','Copied. Paste it into Discord and send it to NmanBlast.'):txt('Selecciona el mensaje y cópialo.','Select the message and copy it.');
 });
 function menu(b){$('.header nav').classList.toggle('open',b);$('#burger').setAttribute('aria-expanded',String(b))}
-function panel(b){$('#panel').hidden=!b;$('#listen').setAttribute('aria-expanded',String(b))}
-on('#burger',()=>{menu(!$('.header nav').classList.contains('open'));panel(false)});
+on('#burger',()=>menu(!$('.header nav').classList.contains('open')));
 on('.header nav',()=>menu(false));
-on('#listen',()=>{panel($('#panel').hidden);menu(false)});on('#hidePlayer',()=>panel(false));
-document.addEventListener('click',e=>{if(!e.target.closest('.player'))panel(false);if(!e.target.closest('.header'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel(false);menu(false)}});
-const audio=$('#sound'),tracks=(window.musicFiles||[]).filter(n=>/^[^/\\]+\.(mp3|wav|ogg|m4a|opus)$/i.test(n)).map(n=>({label:n,path:'music/'+encodeURIComponent(n)}));
-let index=0;
-function play(i){
- index=i;$('#audioStatus').textContent='';
- audio.src=tracks[i].path;audio.play().catch(e=>{if(e.name!=='AbortError')$('#audioStatus').textContent=txt('No se pudo reproducir esta pista.','This track could not be played.')});
- [...$('#tracks').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
-}
-function list(){
- $('#tracks').replaceChildren();
- tracks.forEach(({label},i)=>{const b=document.createElement('button');b.textContent='▷  '+label.replace(/\.[^.]*$/,'').replaceAll('_',' ');b.onclick=()=>play(i);$('#tracks').append(b)});
-}
-audio.volume=.22;list();if(tracks.length){
- audio.src=tracks[0].path;
- function clearRetry(){
-   document.removeEventListener('click',retry,true);
-   document.removeEventListener('keydown',retry,true);
- }
- function retry(e){
-   if(!e.isTrusted||e.target.closest('#panel')||e.ctrlKey||e.altKey||e.metaKey)return;
-   clearRetry();
-   audio.play().catch(()=>{});
- }
- audio.addEventListener('play',clearRetry,{once:true});
- audio.play().catch(err=>{
-   if(err.name==='NotAllowedError'&&audio.paused){
-     document.addEventListener('click',retry,true);
-     document.addEventListener('keydown',retry,true);
-   }
- });
-}
-audio.onended=()=>{if(tracks.length)play((index+1)%tracks.length)};
-audio.onplaying=()=>$('.player').classList.add('playing');
-audio.onpause=()=>$('.player').classList.remove('playing');
-$('#files').onchange=e=>{const start=tracks.length;for(const f of e.target.files)tracks.push({label:f.name,path:URL.createObjectURL(f)});list();if(tracks.length>start)play(start)};
+document.addEventListener('click',e=>{if(!e.target.closest('.header'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 })();

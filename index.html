@@ -6,18 +6,15 @@
   <meta name="description" content="VoidClaims y VoidDeathMessages para Minecraft Java. Protecciones progresivas con WorldGuard y desarrollo de plugins a medida por NmanBlast.">
   <title>VoidClaims + VoidDeathMessages | Plugins de Minecraft Java · NmanBlast</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=cards4">
-  <script src="app.js?v=cards4" defer></script>
-<link rel="stylesheet" href="store.css?v=cards4"><script defer src="config.js?v=cards4"></script><script defer src="music/playlist.js?v=cards4"></script><script defer src="samples.js?v=cards4"></script><script defer src="store.js?v=cards4"></script></head>
+  <link rel="stylesheet" href="style.css?v=radio5">
+  <script src="app.js?v=radio5" defer></script>
+<link rel="stylesheet" href="store.css?v=radio5"><script defer src="config.js?v=radio5"></script><script defer src="music/playlist.js?v=radio5"></script><script defer src="samples.js?v=radio5"></script><script defer src="store.js?v=radio5"></script><link rel="stylesheet" href="radio.css?v=1"><script defer src="radio.js?v=1"></script></head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
 <header class="header wrap"><a class="brand" href="#main"><img width="42" height="42" src="favicon.svg" alt="">NmanBlast</a>
 <nav aria-label="Principal"><a href="#main" class="selected" data-alt="Store">Tienda</a><a href="#trabajos" data-alt="Projects">Proyectos</a><a href="#servicios" data-alt="Services">Servicios</a><a href="#contacto" data-alt="Contact">Contacto</a></nav>
 <div class="header-right">
 <div class="languages" role="group" aria-label="Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-<div class="player"><button id="listen" aria-label="Música / Music" aria-expanded="false" aria-controls="panel"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span data-alt="Music">Música</span></button>
-<div id="panel" hidden><div class="playerhead"><b data-alt="Playlist">Playlist</b><button aria-label="Cerrar / Close" id="hidePlayer">×</button></div>
-<audio id="sound" preload="metadata" controls></audio><div id="tracks"></div><label class="local"><span data-alt="Play files from this device">Escuchar archivos del dispositivo</span><input id="files" type="file" multiple accept="audio/*"></label><p id="audioStatus" role="status"></p></div></div>
 <button id="burger" aria-expanded="false" aria-label="Menú / Menu">☰</button></div></header>
 <main id="main">
 <section class="wrap shop" aria-labelledby="shopTitle">
@@ -90,4 +87,18 @@
 <p id="manual" data-alt="Ask NmanBlast for your Wise payment link. Once payment is verified, you’ll receive your purchase privately on Discord.">Pide a NmanBlast tu enlace de Wise. Cuando confirme el pago, recibirás tu compra por privado en Discord.</p>
 <div id="direct" hidden><p data-alt="Once agreed, pay the exact price shown in Wise. Send the payment reference privately on Discord. Delivery follows manual verification.">Tras acordar el pedido, comprueba el importe en Wise y paga. Envía la referencia por privado en Discord. La entrega se realiza tras verificar el ingreso.</p><a class="button wise" id="pay" target="_blank" rel="noopener noreferrer" data-alt="Pay with Wise ↗">Pagar con Wise ↗</a></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-</body></html>
+<aside id="radio" aria-label="Música / Music">
+<audio hidden id="sound" preload="metadata"></audio>
+<div id="radioMore" hidden>
+<div class="rheading"><b data-alt="Now playing">Ahora suena</b><button id="rclose" aria-label="Cerrar / Close">×</button></div>
+<strong id="rtitle"></strong><p id="rartist"></p><small id="rmeta"></small>
+<div class="rheading"><b data-alt="Playlist">Lista de reproducción</b><small id="rcount"></small></div>
+<div id="rlist"></div>
+<label class="local"><span data-alt="+ Add local music">+ Añadir música del dispositivo</span><input id="files" type="file" multiple accept="audio/*"></label>
+</div>
+<div id="rbase">
+<div class="rtop"><button id="rtoggle" aria-expanded="false" aria-controls="radioMore"><span class="rcover"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></span><span class="rlabels"><b id="rname"></b><small id="rby"></small></span></button>
+<button id="rqueue" aria-controls="radioMore" aria-expanded="false"></button><button id="rmin"></button></div>
+<div id="rtime"><span id="rnow">0:00</span><input id="rseek" type="range" min="0" max="1000" value="0" aria-label="Progreso / Seek"><span id="rend">0:00</span></div>
+<div id="rbuttons"><button id="rprev"></button><button id="rplay"></button><button id="rnext"></button><button id="rshuffle" aria-pressed="true"></button><button id="rmute"></button><input id="rvol" type="range" min="0" max="100" value="10" aria-label="Volumen / Volume"><small id="rpercent">10%</small></div>
+</div></aside></body></html>

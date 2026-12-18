@@ -1,74 +1,25 @@
-# NmanBlast — Portfolio Minecraft Java
+# dev.voidtime.es · Tienda de NmanBlast
 
-Web completa en español e inglés con el diseño oscuro y violeta, imágenes optimizadas, servicios, proyectos y contacto por Discord: **NmanBlast**.
+Descomprime el ZIP y abre index.html para revisar la tienda. Es una web estática en español e inglés. La demostración ilustra los niveles de VoidClaims 2.7.4 con sus valores iniciales. Las monedas del juego son independientes del precio de compra en USD.
 
-Esta es la versión actual, con las etiquetas sobre las imágenes ya retiradas.
+## Pedidos y cobro
 
-## Subir a GitHub
+Con la configuración inicial, el cliente copia su pedido, abre Discord y añade a NmanBlast. Confirma la versión de su servidor, dependencias, precio, condiciones de licencia, soporte y actualizaciones antes de facilitarle el enlace de pago por privado. Discord no envía el mensaje automáticamente.
 
-1. Descomprime este ZIP en tu ordenador.
-2. Crea un repositorio en tu cuenta, por ejemplo `nmanblast-dev`.
-3. En el repositorio, usa **Add file → Upload files**.
-4. Arrastra todos los archivos y la carpeta `assets` del paquete, conservando la estructura. Sube el contenido descomprimido, no el ZIP.
-5. Guarda los cambios con un commit. `index.html` debe quedar en la raíz del repositorio.
+El precio inicial es de 16,99 USD. Para cambiarlo, edita priceUSD en config.js en USD con punto decimal, sin comillas. Puedes mantener wiseURL vacío para enviar enlaces individuales. Si quieres mostrar el botón de pago, pega entre las comillas de wiseURL un enlace público reutilizable de Wise Business en HTTPS de wise.com con el mismo importe en USD. Evita enlaces de un solo uso en la web. Comprueba en una ventana privada el destinatario, la moneda y el precio antes de difundirlo. La web comprueba el dominio, pero no puede validar el destinatario ni el importe del enlace.
 
-Para conectar después con Cloudflare Pages, el repositorio puede ser público o privado.
+Comprueba cada ingreso en tu propia cuenta de Wise y asócialo al pedido antes de entregar el JAR por privado. Una captura de pantalla no acredita el ingreso. La web no procesa pagos, registra pedidos ni automatiza entregas. Nunca publiques claves, datos privados o el JAR en el sitio.
 
-## Publicar con Cloudflare Pages
+## Música
 
-Conecta el repositorio desde **Workers & Pages → Create application → Pages**.
+1. Copia a music/ solo pistas que puedas distribuir públicamente. Puedes quitar Gymnopedie.mp3. Se recomienda MP3 para mayor compatibilidad.
+2. En Windows ejecuta Actualizar-playlist.cmd con doble clic. Ordena los archivos por nombre. Si quieres un orden concreto, usa prefijos 01, 02, etc.
+3. También puedes editar music/playlist.js a mano con los nombres exactos, por ejemplo `window.musicFiles = ["01 Tema.mp3", "02 Tema.mp3"];`. Una lista vacía se escribe `window.musicFiles = [];`.
+4. Publica tanto las pistas como playlist.js. El reproductor comienza en pausa. Los archivos que selecciona un visitante desde el reproductor solo se escuchan en su navegador durante esa sesión.
 
-| Ajuste | Valor |
-| --- | --- |
-| Rama de producción | `main` |
-| Framework preset | `None` |
-| Build command | `exit 0` |
-| Build output directory | `.` |
-| Root directory | Vacío, la raíz del repositorio |
+La muestra es Gymnopédie n.º 1 de Erik Satie, grabación de Teknopazzo convertida a MP3, CC0. https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg
+Las fuentes locales incluyen sus respectivas licencias OFL en assets/fonts/.
 
-La web es HTML, CSS y JavaScript estáticos. No requiere instalar dependencias ni ejecutar un compilador.
+## Publicación
 
-Cuando termine el despliegue, comprueba la dirección `pages.dev` que te indique Cloudflare. Después añade tu subdominio en **Custom domains**. `dev.voidtime.es` es la propuesta; puedes elegir otro.
-
-Añade el dominio en Cloudflare Pages antes de crear el CNAME que te indique el asistente. Solo cambia el registro del subdominio elegido; no necesitas tocar la web principal, el correo ni la conexión de Minecraft.
-
-## Si eliges GitHub Pages
-
-Configura la publicación desde la rama `main` y la carpeta raíz del repositorio en **Settings → Pages**. El archivo `.nojekyll` evita el procesamiento de Jekyll.
-
-Para un dominio propio, primero indícalo en **Custom domain** y después configura el registro DNS que señale GitHub. Incluyo `CNAME.example` como referencia; no tiene efecto hasta que decidas configurarlo. Revisa las condiciones de uso de GitHub Pages para el uso comercial que vayas a darle.
-
-## Archivos que puedes editar
-
-| Archivo | Contenido |
-| --- | --- |
-| `index.html` | Estructura y textos en español |
-| `style.css` | Diseño, colores y adaptación a pantalla pequeña |
-| `app.js` | Textos en inglés, cambio de idioma, detalles y formulario |
-| `assets/` | Nueve variantes WebP de las tres ilustraciones |
-| `favicon.svg` | Icono de la web |
-
-Al cambiar textos, actualiza tanto el español de `index.html` como las entradas correspondientes del objeto `en` en `app.js`. Los detalles de proyectos también tienen sus textos en `app.js`.
-
-Las imágenes utilizan rutas relativas y varias resoluciones para que el navegador elija el tamaño adecuado. Si cambias nombres de archivos en `assets/`, actualiza también sus referencias y `srcset` en `index.html` y las referencias del diálogo en `app.js`.
-
-## Contacto y formulario
-
-El formulario prepara un mensaje para copiarlo y enviarlo manualmente por Discord. No envía correos ni almacena consultas. El botón de Discord abre la aplicación web; el visitante debe añadir al usuario NmanBlast.
-
-Para cambiar el usuario, revisa `index.html`, la función del botón de copia en `app.js` y los textos en ambos idiomas.
-
-## Ver la web en tu ordenador
-
-Abre `index.html` en tu navegador. Si tienes Python instalado, también puedes abrir una terminal en esta carpeta, ejecutar `python -m http.server 8000` y visitar `http://localhost:8000`.
-
-La web usa Google Fonts si hay conexión y dispone de fuentes alternativas. Guardar el idioma funciona cuando el navegador permite almacenamiento local; la copia al portapapeles tiene una alternativa para navegadores que no exponen la API moderna.
-
-## Documentación de referencia
-
-- Subir archivos a GitHub: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
-- HTML estático en Cloudflare Pages: https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
-- Dominios personalizados en Cloudflare Pages: https://developers.cloudflare.com/pages/configuration/custom-domains/
-- Condiciones y límites de GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
-
-Exportación preparada el 23 de noviembre de 2026.
+Guarda una copia de la versión anterior. Actualiza los archivos de la raíz del sitio en el repositorio o alojamiento existente, conservando su configuración, dominio y carpeta .git. CNAME.example es una referencia. No se requiere compilación. README.md y Actualizar-playlist.cmd son herramientas para el administrador y pueden quedarse en tu equipo. Revisa las condiciones comerciales y los datos de contacto antes de abrir ventas. Prueba los dos idiomas, la música, el pedido y el enlace desde el dominio publicado.

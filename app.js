@@ -20,7 +20,6 @@ function translate(lang){
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
  document.querySelector('.dialog-close').setAttribute('aria-label',lang==='en'?'Close':'Cerrar');
  document.querySelector('.header nav').setAttribute('aria-label',lang==='en'?'Main navigation':'Principal');
- document.querySelector('#hero-scene').alt=lang==='en'?'Concept art of a violet portal on a floating voxel island':'Arte conceptual de un portal violeta en una isla flotante de bloques';
  document.querySelector('#work-scene').alt=lang==='en'?'Concept art of a block-built village with a violet portal':'Arte conceptual de un pueblo de bloques con un portal violeta';
  document.querySelector('#rewards-scene').alt=lang==='en'?'Concept art of a reward chest with a violet crystal':'Arte conceptual de un cofre de recompensas con un cristal violeta';
  if(activeProject)renderProject(activeProject);

@@ -69,6 +69,7 @@ function refresh(){
  document.querySelectorAll('[data-price]').forEach(el=>el.textContent=price(el.dataset.price));
  $('#separate').textContent=money(separate);
  $('#saving').textContent=txt('Ahorras ','Save ')+money(separate-opts.pack.priceUSD);
+ $('.pack .amount').dataset.discount='−$'+(separate-opts.pack.priceUSD).toFixed(2);
  product();
  demo(chosen);order();
 }

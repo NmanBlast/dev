@@ -68,7 +68,7 @@ body{overflow-x:hidden}button{background:none;border:none}button,a{touch-action:
 .simHead,.inputs,.packBuy>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .simHead strong{font:700 20px var(--display)}
 .simHead small{color:var(--mint);letter-spacing:2px}
-.chatbox{margin:18px 0;padding:16px;border-radius:12px;background:linear-gradient(#12102050,#0c0914a6),url(assets/survival-world-960.webp) center/cover}
+.chatbox{margin:18px 0;padding:16px;border-radius:12px;background:radial-gradient(ellipse at top,#492133,transparent 75%),#100d19}
 #chat{height:184px;display:flex;flex-direction:column;justify-content:safe flex-end;overflow-y:auto;gap:4px;scrollbar-width:thin}
 #chat div{background:#050409dc;padding:6px 9px;color:#ccc;font:15px/1.35 monospace;text-shadow:1px 2px #000;overflow-wrap:anywhere}
 #chat strong{color:white}#chat b{color:#d39aff}
@@ -129,3 +129,8 @@ dialog.sheetDialog{padding:0;width:min(1070px,95vw);max-width:95vw;background:#1
 @media(max-width:850px){.cards{grid-template-columns:1fr}.offer{display:grid;grid-template-columns:23% 1fr}.banner{height:100%}.banner span{left:6px;top:6px;font-size:10px;padding:4px}.offer .body{position:relative}.offer ul{margin:6px 0 9px}.offer li{padding:0}.offer .row{max-width:360px}.amount{position:absolute;right:14px;top:9px;font-size:16px}.offer .button{min-height:36px;font-size:13px}.shop{padding-block:18px 0}.shopHead{margin-bottom:14px;gap:5px}.scrollBody{padding:14px}.sheetDialog .demo{padding:16px}.sheetHead{padding:7px 12px}.sheetDialog #deaths{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px}.deaths .banner img{object-fit:cover;transform:none}}
 @media(max-width:610px){.offer{display:block;position:relative}.offer .body{position:static;padding:13px}.banner{position:absolute;right:12px;top:12px;width:62px;height:48px;border-radius:9px}.banner span{display:none}.amount{position:static;font-size:16px;margin-top:3px;gap:8px}.offer .row{max-width:none}.offer h2{font-size:clamp(17px,5vw,21px)}.offer li{font-size:12px;line-height:1.45}.shopHead p{font-size:12px}.offer.pack .banner{width:auto;height:auto;top:14px;background:none}.pack .banner img{display:none}.pack #saving{position:static;display:block;padding:4px 6px}.shopHead h1{font-size:23px}.sheetDialog #size{font-size:16px}.offer .button{font-size:13px}.sheetDialog .plot{gap:5px}}
 @media(max-width:360px){.banner{width:44px;height:42px}.shopHead p{font-size:11px}.sheetDialog .levels button{width:auto}.sheetDialog #sim{padding:10px}.sheetDialog .numbers{gap:4%}}
+.offer .banner img{object-fit:cover;object-position:center;transform:none}
+@media(min-width:851px){.offer .banner{height:auto;aspect-ratio:3/1}.banner span{font-size:11px;top:8px;left:8px;padding:4px 7px}}
+@media(max-width:850px){.offer .banner{overflow:visible}.offer .banner img{border-radius:0}.offer .banner:after{display:none}.offer .banner span{display:none}.offer.pack .banner #saving{display:block;position:absolute;top:auto;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap}}
+@media(max-width:610px){.offer .banner,.offer.pack .banner{width:68px;height:48px;top:12px;right:12px;overflow:hidden}.offer .banner img,.offer.pack .banner img{display:block}.offer.pack .banner #saving{display:none}.offer.pack .amount:after{content:attr(data-discount);color:var(--mint);font-size:12px}.offer.pack .amount{gap:6px}}
+@media(max-width:370px){.offer .banner,.offer.pack .banner{width:51px;height:40px}.offer.pack .amount:after{display:none}}

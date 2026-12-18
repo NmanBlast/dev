@@ -13,7 +13,7 @@ const details = {
 };
 function translate(lang){
  language = lang; const dict=lang==='en'?en:es; document.documentElement.lang=lang;
- document.title=lang==='en'?'VoidClaims | Minecraft Java Plugins · NmanBlast':'VoidClaims | Plugins de Minecraft Java · NmanBlast';
+ document.title=lang==='en'?'VoidClaims + VoidDeathMessages | Minecraft Java Plugins · NmanBlast':'VoidClaims + VoidDeathMessages | Plugins de Minecraft Java · NmanBlast';
  document.querySelector('meta[name="description"]').content=lang==='en'?'VoidClaims and NmanBlast: Minecraft Java development and configuration. Custom plugins, integrations, and troubleshooting. Contact on Discord.':'VoidClaims y NmanBlast: desarrollo y configuración de Minecraft Java. Plugins, integraciones y soluciones para tu servidor. Contacto por Discord.';
  document.querySelectorAll('[data-i18n]').forEach(el=>{if(dict[el.dataset.i18n])el.textContent=dict[el.dataset.i18n]});
  document.querySelectorAll('[data-placeholder]').forEach(el=>el.placeholder=dict[el.dataset.placeholder]);

@@ -2,11 +2,47 @@
 'use strict';
 const $=s=>document.querySelector(s),on=(s,fn)=>$(s).addEventListener('click',fn);
 const txt=(a,b)=>document.documentElement.lang==='en'?b:a;
-const opts=window.shopSettings||{}, priced=Number.isFinite(opts.priceUSD)&&opts.priceUSD>0;
-let url;
-try{const u=new URL(opts.wiseURL);if(priced && u.protocol==='https:'&&['wise.com','www.wise.com'].includes(u.host)&&!u.username&&!u.password&&u.pathname.length>1) url=u.href}catch{}
-if(url){$('#pay').href=url;$('#manual').hidden=true;$('#direct').hidden=false}
-const price=()=>priced?'$'+opts.priceUSD.toFixed(2)+' USD':'';
+const opts=window.shopSettings;
+const names={claims:'VoidClaims',deaths:'VoidDeathMessages',pack:'VoidClaims + VoidDeathMessages'};
+const editions={claims:'2.9.0-beta1',deaths:'1.2.1',pack:'2.9.0-beta1 + 1.2.1'};
+let selected='claims';
+const money=n=>'$'+n.toFixed(2)+' USD',price=k=>money(opts[k].priceUSD);
+const separate=opts.claims.priceUSD+opts.deaths.priceUSD;
+function product(){
+ const key=selected,pack=key==='pack';
+ $('#orderTitle').textContent=names[key];
+ $('#edition').textContent='MINECRAFT JAVA · '+editions[key];
+ $('#total').textContent=price(key);
+ $('#requirements').textContent=(key==='deaths'?'':txt('VoidClaims requiere WorldGuard y no admite Folia. ','VoidClaims requires WorldGuard and does not support Folia. '))+(key==='claims'?'':txt('Los mensajes de VoidDeathMessages están en español. ','VoidDeathMessages includes Spanish messages. '))+txt('Confirma la compatibilidad y la licencia por Discord antes de pagar.','Confirm compatibility and licensing on Discord before paying.');
+ let url='';
+ try{const u=new URL(opts[key].wiseURL);if(opts[key].priceUSD>0&&u.protocol==='https:'&&['wise.com','www.wise.com'].includes(u.host)&&!u.username&&!u.password&&u.pathname.length>1)url=u.href}catch{}
+ $('#pay').removeAttribute('href');if(url)$('#pay').href=url;
+ $('#manual').hidden=!!url;$('#direct').hidden=!url;
+}
+const chat=$('#chat'), cause=$('#cause'),samples=window.chatSamples;
+const last={};
+function line(key,index){
+ const row=document.createElement('div');
+ const icon=document.createElement('b');icon.textContent='[☠] ';row.append(icon);
+ const names={victim:$('#victim').value.trim()||'Steve',killer:$('#killer').value.trim()||'Alex'};
+ for(const part of samples[key][index].split(/(&[f7])/)){
+   if(!part||part==='&f'||part==='&7')continue;
+   const el=document.createElement(part.includes('{')?'strong':'span');
+   el.textContent=part.replace(/\{(victim|killer)\}/g,(_,n)=>names[n]);row.append(el);
+ }
+ chat.append(row);last[key]=index;
+ while(chat.children.length>3)chat.firstChild.remove();
+ chat.scrollTop=chat.scrollHeight;
+}
+function generate(){
+ const k=cause.value,items=samples[k];
+ let i=Math.floor(Math.random()*items.length);
+ if(i===last[k])i=(i+1+Math.floor(Math.random()*(items.length-1)))%items.length;
+ line(k,i);
+}
+line('fall',0);line('mob_creeper',1);
+cause.onchange=()=>{$('#killerField').hidden=cause.value!=='pvp';generate()};
+$('#sim').onsubmit=e=>{e.preventDefault();generate()};
 const tiers=[[19, 0, 100, "Carbón", "Coal"], [27, 1000, 95, "Carbón", "Coal"], [35, 2500, 90, "Hierro en bruto", "Raw iron"], [43, 5000, 85, "Hierro en bruto", "Raw iron"], [51, 9500, 80, "Hierro", "Iron"], [59, 18000, 75, "Hierro", "Iron"], [67, 32000, 70, "Oro en bruto", "Raw gold"], [75, 55000, 65, "Oro", "Gold"], [87, 90000, 60, "Esmeralda", "Emerald"], [99, 150000, 55, "Netherita", "Netherite"]];
 let chosen=2;
 function demo(i){
@@ -23,18 +59,22 @@ function demo(i){
 }
 tiers.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>demo(i);$('.levels').append(b)});
 function order(){
- const v=$('#software').value.trim(),p=priced?' ('+price()+')':'';
- $('#request').value=txt('Hola NmanBlast, quiero comprar VoidClaims 2.9.0-beta1','Hi NmanBlast, I’d like to buy VoidClaims 2.9.0-beta1')+p+'. '+(v?txt('Uso ','I use ')+v+'. ':'')+txt('¿Me confirmas compatibilidad, precio, licencia y cómo pagar por Wise?','Could you confirm compatibility, price, license and how to pay via Wise?');
+ const v=$('#software').value.trim();
+ const item=selected==='pack'?'VoidClaims '+editions.claims+' + VoidDeathMessages '+editions.deaths:names[selected]+' '+editions[selected];
+ $('#request').value=txt('Hola NmanBlast, quiero comprar ','Hi NmanBlast, I’d like to buy ')+item+' ('+price(selected)+'). '+(v?txt('Uso ','I use ')+v+'. ':'')+txt('¿Me confirmas compatibilidad, licencia y cómo pagar por Wise?','Could you confirm compatibility, licensing and how to pay via Wise?');
  $('#notice').textContent='';
 }
 function refresh(){
  document.querySelectorAll('[data-alt]').forEach(el=>{el.dataset.es??=el.textContent;el.textContent=txt(el.dataset.es,el.dataset.alt)});
- $('#buyText').textContent=priced?txt('Comprar · ','Buy · ')+price():txt('Pedir VoidClaims','Order VoidClaims');
- $('#total').textContent=price()||txt('Precio por consulta','Request a quote');
+ $('#buyText').textContent=txt('Comprar · ','Buy · ')+price('claims');
+ document.querySelectorAll('[data-price]').forEach(el=>el.textContent=price(el.dataset.price));
+ $('#separate').textContent=money(separate);
+ $('#saving').textContent=txt('Ahorras ','Save ')+money(separate-opts.pack.priceUSD);
+ product();
  demo(chosen);order();
 }
 document.querySelectorAll('[data-lang]').forEach(el=>el.addEventListener('click',refresh));refresh();
-for(const id of ['#purchase','#buyAgain'])on(id,()=>{$('#order').showModal()});
+for(const [id,key] of Object.entries({'#purchase':'claims','#buyAgain':'claims','#buyDeaths':'deaths','#buyPack':'pack'}))on(id,()=>{selected=key;product();order();$('#order').showModal()});
 on('.exit',()=>$('#order').close());$('#software').oninput=order;
 on('#copyOrder',async()=>{
  const el=$('#request');let ok=false;

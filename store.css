@@ -51,3 +51,37 @@ body{overflow-x:hidden}button{background:none;border:none}button,a{touch-action:
 .guide details p{overflow-wrap:anywhere}
 @media(max-width:500px){.shopline b{font-size:12px;margin:0}.shopline .button{font-size:13px;padding:8px}.plot #size{font-size:17px}.plot p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#grid span{transition:none}}
+.catalog{display:flex;justify-content:center;gap:12px;padding-top:18px;flex-wrap:wrap}
+.catalog a{display:flex;align-items:center;gap:10px;color:#eee8fa;font-weight:600;background:#1a1626;border:1px solid var(--line);border-radius:11px;padding:10px 16px;font-size:14px}
+.catalog b{color:var(--mint);font-size:13px}.catalog a:hover{border-color:var(--violet)}
+#deaths,#pack{scroll-margin:32px;display:grid;align-items:center;gap:5%;grid-template-columns:1fr 1fr}
+#deaths{padding:80px 0}
+#deaths>* ,#pack>*{min-width:0}
+.offers h2{font:700 clamp(26px,3.55vw,47px)/1.14 var(--display);letter-spacing:-.055em;margin:10px 0 16px}
+.offers h2 span{color:var(--violet)}
+.offers p:not(.eyebrow){color:#c6bed7;margin:12px 0;line-height:1.6}
+.numbers{display:flex;gap:8%;margin:24px 0;padding:16px 0;border-block:1px solid var(--line)}
+.numbers b{font:700 29px var(--display);color:var(--mint);display:block}
+.numbers span,.detailsText{font-size:14px;color:var(--muted)}
+.offers .primary{margin-top:12px;gap:6px}
+#sim{background:#1b1729;border:1px solid #b796ff45;border-radius:20px;overflow:hidden;padding:22px}
+.simHead,.inputs,.packBuy>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.simHead strong{font:700 20px var(--display)}
+.simHead small{color:var(--mint);letter-spacing:2px}
+.chatbox{margin:18px 0;padding:16px;border-radius:12px;background:linear-gradient(#12102050,#0c0914a6),url(assets/survival-world-960.webp) center/cover}
+#chat{height:184px;display:flex;flex-direction:column;justify-content:safe flex-end;overflow-y:auto;gap:4px;scrollbar-width:thin}
+#chat div{background:#050409dc;padding:6px 9px;color:#ccc;font:15px/1.35 monospace;text-shadow:1px 2px #000;overflow-wrap:anywhere}
+#chat strong{color:white}#chat b{color:#d39aff}
+.inputs{align-items:flex-start;flex-wrap:wrap}
+.inputs label{min-width:0;flex:1 1 36%;color:#cdc3dd;font-size:13px}
+.inputs input,.inputs select{width:100%;margin-top:6px;padding:11px;border:1px solid var(--line);border-radius:8px;background:#100d19;color:white;font:16px var(--body)}
+#sim .button{width:100%;background:#37295c;margin:15px 0 10px;color:#e0d1ff}
+#sim .button:hover{background:#493677}
+#sim>small{display:block;color:#b9afcc;text-align:center;font-size:12px}
+#pack{grid-template-columns:1fr auto;gap:24px;border-radius:20px;padding:36px;background:radial-gradient(ellipse at 98% 20%,#473167,#201831 70%);border:1px solid #c09aff55}
+#pack h2{font-size:clamp(23px,3vw,36px);overflow-wrap:anywhere}
+.packBuy b{color:var(--mint)}.packBuy del{color:#c6bada}.packBuy>div{font-size:14px}.packBuy button{width:100%}
+#orderTitle{overflow-wrap:anywhere;font-size:clamp(24px,5vw,36px)}
+@media(max-width:850px){#deaths,#pack{grid-template-columns:1fr;gap:26px}#deaths{padding:50px 0}.catalog{gap:6px}.catalog a{padding:8px;font-size:13px}.catalog b{font-size:12px}}
+@media(max-width:650px){.catalog a{width:100%;justify-content:space-between;padding:7px 12px}.offers h2{font-size:clamp(23px,7vw,34px)}#sim,#pack{padding:16px}.chatbox{padding:8px}#chat{height:205px}#chat div{font-size:13px}.inputs label{flex-basis:125px}.numbers span{font-size:12px}.numbers{gap:6%}.offers .primary{font-size:14px;padding:10px 12px}.packBuy>div{font-size:12px}}
+#killerField[hidden]{display:none}#sim label{display:block;margin:0}#sim select{appearance:auto}#sim input,#sim select{height:46px}
